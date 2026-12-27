@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: lakshya-spam-review
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: python -m pip install -r requirements-hosted.txt
+    startCommand: gunicorn --workers 1 --threads 2 --timeout 120 --bind 0.0.0.0:$PORT 'app:create_hosted_app()'
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: SPAM_PUBLIC_ORIGIN
+        value: https://lakshya-spam-review.onrender.com
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
